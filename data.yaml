@@ -1,0 +1,9 @@
+path: ./data
+train: road-yolo/images/train
+val: road-yolo/images/val
+test: road-yolo/images/test
+
+names:
+  0: pothole
+  1: crack
+  2: manhole
