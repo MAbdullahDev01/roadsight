@@ -223,8 +223,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Local data folder
+# Local data and runs folder
 data/
-
+runs/
 # YOLO model weight
 *.pt
