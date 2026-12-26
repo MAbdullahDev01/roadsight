@@ -1,15 +1,15 @@
+from src.config import settings
+
 from pathlib import Path
 import random
 import shutil
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
+imgs_path = Path(f"{settings.parent_dir}/data/images")
+labels_path = f"{settings.parent_dir}/data/labels-YOLO"
+out_path = f"{settings.parent_dir}/data/road-yolo"
 
-imgs_path = BASE_DIR / "data/images"
-labels_path = BASE_DIR / "data/labels-YOLO"
-out_path = BASE_DIR / "data/road-yolo"
-
-seed = 42
-ratio = (0.70, 0.20, 0.10) # train, val, test
+seed = settings.seed
+ratio = settings.ratio # train, val, test
 pairs = []
 
 for img_path in imgs_path.iterdir():
@@ -36,8 +36,8 @@ split = {
 }
 
 for split_name, items in split.items():
-    img_out = out_path / "images" / split_name
-    label_out = out_path / "labels" / split_name
+    img_out = Path(f"{out_path}/images/{split_name}")
+    label_out = Path(f"{out_path}/labels/{split_name}")
     img_out.mkdir(parents=True, exist_ok=True)
     label_out.mkdir(parents=True, exist_ok=True)
 

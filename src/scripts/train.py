@@ -1,11 +1,13 @@
+from src.config import settings
+
 from pathlib import Path
 from ultralytics import YOLO
 
 # Path to best model weights
-model_path = "../best.pt"
+model_path = settings.model_path
 
 # Path to data.yaml
-yaml_path = "../../data.yaml"
+yaml_path = settings.data_path
 
 # Check if model_path is valid
 if not Path(model_path).exists():

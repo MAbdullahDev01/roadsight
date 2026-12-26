@@ -1,11 +1,13 @@
+from src.config import settings
+
 from pathlib import Path
 from ultralytics import YOLO
 
 # Path to best model weights
-model_path = "../best.pt"
+model_path = settings.model_path
 
 # Path to data
-path = "../../data/images/vlcsnap-2025-02-19-16h24m19s410.jpg"
+path = f"{settings.parent_dir}/data/images/vlcsnap-2025-02-19-16h24m19s410.jpg"
 
 # Check if model_path is valid
 if not Path(model_path).exists():
@@ -20,7 +22,7 @@ try:
     results = model.predict(
         source=path,
         conf= 0.80,
-        project= "../../../roadsight",
+        project= settings.parent_dir,
         name= "inference",
         save= True
         )
