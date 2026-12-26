@@ -17,7 +17,7 @@ print("Model loaded")
 
 try:
     print("Starting training...")
-    results = model.train(data=yaml_path, epochs=5, imgsz=640, patience=10)
+    results = model.train(data=yaml_path, epochs=100, imgsz=640, patience=10)
 except KeyboardInterrupt:
     print("Training stopped")
 except:
