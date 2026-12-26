@@ -2,7 +2,7 @@ from pathlib import Path
 from ultralytics import YOLO
 
 # Path to best model weights
-model_path = "../yolo26n.pt"
+model_path = "../best.pt"
 
 # Path to data.yaml
 yaml_path = "../../data.yaml"
