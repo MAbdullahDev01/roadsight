@@ -10,7 +10,7 @@ def inference(img_path: str = "") -> str:
   # Path to data
   path = f"{settings.parent_dir}/data/images/vlcsnap-2025-02-19-16h24m19s410.jpg"
 
-  img = path.split("/")
+  img = path.split("/") if not img_path else img_path.split("/")
   img = img[len(img) - 1]
   
   # Check if model_path is valid
