@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     # Path to best weights
     model_path: str = f"{parent}/src/best.pt"
 
+    # Training count
+    training_count: int = 1
+
     # Path to data.yaml
     data_path: str = f"{parent}/data.yaml"
 
