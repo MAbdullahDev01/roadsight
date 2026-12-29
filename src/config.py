@@ -24,4 +24,10 @@ class Settings(BaseSettings):
     # train, val, test
     ratio: tuple[float, float, float] = (0.70, 0.20, 0.10)
 
+    # Confidence Threshold
+    conf_threshold: float = 0.60
+
+    # Save inferred images or no
+    save: bool = True
+
 settings = Settings()

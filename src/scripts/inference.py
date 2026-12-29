@@ -1,44 +1,74 @@
 from src.config import settings
 
 from pathlib import Path
+from typing import Any
 from ultralytics import YOLO
+from ultralytics.engine.results import Results
 
-def inference(img_path: str = "") -> str:
+def inference(img_path: str = "") -> dict[str, Any]:
+
+  # Information needed from prediction
+  prediction_data: dict[str, Any] = {
+      "detections": [],
+      "inference_time_ms": 0.0,
+      "out_path" : ""
+  }
+  
   # Path to best model weights
-  model_path = settings.model_path
+  model_path: str = settings.model_path
   
   # Path to data
-  path = f"{settings.parent_dir}/data/images/vlcsnap-2025-02-19-16h24m19s410.jpg"
+  path: Path = Path(f"{settings.parent_dir}/data/images/vlcsnap-2025-02-19-16h24m19s410.jpg")
 
-  img = path.split("/") if not img_path else img_path.split("/")
-  img = img[len(img) - 1]
+  # Image name
+  img: str = Path(img_path).name if img_path else path.name
   
   # Check if model_path is valid
   if not Path(model_path).exists():
-      raise FileExistsError("Model weights not found.")
+      raise FileNotFoundError("Model weights not found.")
   
   # Load YOLO model
   model = YOLO(model_path)
   print("Model loaded")
   
+  print("Inferring...")
   try:
-      print("Inferring...")
       results = model.predict(
           source=img_path if img_path else path,
-          conf= 0.80,
+          conf= settings.conf_threshold,
           project= settings.parent_dir,
           name= "inference",
-          save= True,
+          save= settings.save,
           exist_ok= True
           )
-      print(results)
+
+      # Filter results to remove Tensors
+      result = next(r for r in results if isinstance(r, Results))
+
+      # Save inference time taken
+      prediction_data["inference_time_ms"] = result.speed["inference"]
+
+      # Get data for each box drawn and store its data
+      boxes = result.boxes
+      if boxes:
+        for box in boxes:
+            data = box.data.tolist()[0]
+        
+            prediction_data["detections"].append({
+                "class": result.names[int(data[5])],
+                "confidence": round(data[4], 2),
+                "bbox": data[:4]
+            })
+
   except KeyboardInterrupt:
       print("Inference stopped")
-  except:
-      print("Error occurred while inference")
-  
-  print("Inferred image saved")
-  return rf"{settings.parent_dir}\inference\{img}"
+  except Exception as e:
+      print(f"Error occurred while inference: {e}")
+  if settings.save:
+    print("Inferred image saved")
+
+  prediction_data["out_path"] = rf"{settings.parent_dir}\inference\{img}"
+  return prediction_data
 
 if __name__ == "__main__":
   print(inference(input("Enter an image path: ")))

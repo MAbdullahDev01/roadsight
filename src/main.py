@@ -39,7 +39,7 @@ def infer():
 
 def _run_inference(target_path: str):
     try:
-        output_path = inference(target_path)
+        output_path = inference(target_path)["out_path"]
         root.after(0, _display_result, output_path)
     except Exception as exc:
         root.after(0, _handle_error, str(exc))
