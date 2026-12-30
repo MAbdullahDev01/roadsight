@@ -11,8 +11,9 @@ def train() -> None:
   yaml_path = settings.data_path
   
   # Check if model_path is valid
-  if not Path(model_path).exists() and settings.training_count == 0:
-      raise FileExistsError("Model weights not found.")
+  if not Path(model_path).exists():
+      print("Model weights not found. Switching to 'yolo26n.pt'")
+      model_path = "yolo26n.pt"
   
   # Load YOLO model
   try:

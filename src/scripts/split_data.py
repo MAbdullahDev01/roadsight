@@ -11,8 +11,8 @@ def split_data(
 ) -> None:
   
   img_dir: Path = Path(f"{settings.parent_dir}/data/images") if not img_dirP else Path(img_dirP)
-  labels_dir: str = f"{settings.parent_dir}/data/labels-YOLO" if not img_dirP else labels_dirP
-  out_dir: str = f"{settings.parent_dir}/data/road-yolo" if not img_dirP else out_dirP
+  labels_dir: str = f"{settings.parent_dir}/data/labels-YOLO" if not labels_dirP else labels_dirP
+  out_dir: str = f"{settings.parent_dir}/data/road-yolo" if not out_dirP else out_dirP
 
   # Check if directories exist
   if not img_dir.exists():
@@ -29,7 +29,7 @@ def split_data(
   # Iterate over each path in data/images directory
   for img_path in img_dir.iterdir():
       file_name: str = str(img_path.stem)
-      label_path: Path = Path(labels_dir + file_name + ".txt")
+      label_path: Path = Path(labels_dir + "/" + file_name + ".txt")
       
       # for debugging
       # print(file_name)

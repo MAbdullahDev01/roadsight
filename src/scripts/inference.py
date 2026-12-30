@@ -61,13 +61,13 @@ def inference(img_path: str = "") -> dict[str, Any]:
             })
 
   except KeyboardInterrupt:
-      print("Inference stopped")
+      raise KeyboardInterrupt("Inference stopped")
   except Exception as e:
-      print(f"Error occurred while inference: {e}")
+      raise RuntimeError(f"Error occurred while inference: {e}")
   if settings.save:
     print("Inferred image saved")
 
-  prediction_data["out_path"] = rf"{settings.parent_dir}\inference\{img}"
+  prediction_data["out_path"] = Path(settings.parent_dir) / "inference" / img
   return prediction_data
 
 if __name__ == "__main__":
